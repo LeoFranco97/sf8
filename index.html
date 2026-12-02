@@ -1000,7 +1000,7 @@ fieldset{border:0;padding:0;margin:0;min-width:0}
             <li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#96761C" stroke-width="2" aria-hidden="true"><path d="M20 6L9 17l-5-5"/></svg><span>Terrenos urbanos</span></li>
           </ul>
           <p class="small" style="margin-top:18px">Nos estados de MG, PR, SC, SP, RS, DF, ES, GO e RJ. Consulte a disponibilidade na sua região.</p>
-          <a class="btn btn-ghost-d btn-sm" style="margin-top:24px" href="#simulador">Ver quanto o meu imóvel libera</a>
+          <a class="btn btn-ghost-d btn-sm" style="margin-top:24px" href="#simulador">Simular a minha parcela</a>
         </div>
       </aside>
     </div>
@@ -1012,38 +1012,27 @@ fieldset{border:0;padding:0;margin:0;min-width:0}
   <div class="wrap">
     <div class="head rv">
       <p class="eyebrow">Simulador</p>
-      <h2>Descubra em 30 segundos quanto o seu imóvel libera.</h2>
-      <p class="lede">Informe o valor de avaliação, onde fica o imóvel e se ele está quitado. O cálculo é instantâneo e você leva o resumo pronto para o consultor.</p>
+      <h2>Veja em 30 segundos quanto fica a sua parcela.</h2>
+      <p class="lede">Informe quanto você quer pegar e em quantos meses quer pagar. O cálculo é instantâneo e você leva o resumo pronto para o consultor.</p>
     </div>
 
     <form class="sim-grid" id="sim" novalidate>
       <div class="sim-panel">
         <div class="field">
-          <label class="lab" for="valor">Valor de avaliação do imóvel<span class="vh"> em reais</span></label>
-          <div class="amount">
-            <span class="cur" aria-hidden="true">R$</span>
-            <input id="valor" type="text" inputmode="numeric" autocomplete="off" value="500.000" aria-describedby="valor-ajuda">
-          </div>
-          <input id="slider" type="range" min="100000" max="3000000" step="10000" value="500000" aria-label="Ajustar o valor de avaliação do imóvel">
-          <div class="range-ends"><span>R$ 100 mil</span><span>R$ 3 milhões</span></div>
-          <div class="chips" role="group" aria-label="Valores mais comuns">
-            <button class="chip" type="button" data-v="300000">R$ 300 mil</button>
-            <button class="chip" type="button" data-v="500000">R$ 500 mil</button>
-            <button class="chip" type="button" data-v="800000">R$ 800 mil</button>
-            <button class="chip" type="button" data-v="1500000">R$ 1,5 milhão</button>
-          </div>
-          <p class="tiny" id="valor-ajuda" style="margin-top:14px">Para imóveis acima de R$ 3 milhões, fale direto com um consultor.</p>
-        </div>
-
-        <div class="field">
           <label class="lab" for="credito">Quanto você quer pegar<span class="vh"> em reais</span></label>
           <div class="amount">
             <span class="cur" aria-hidden="true">R$</span>
-            <input id="credito" type="text" inputmode="numeric" autocomplete="off" value="300.000" style="font-size:clamp(26px,3.6vw,38px)" aria-describedby="credito-ajuda">
+            <input id="credito" type="text" inputmode="numeric" autocomplete="off" value="300.000" aria-describedby="credito-ajuda">
           </div>
-          <input id="slider-cred" type="range" min="50000" max="300000" step="5000" value="300000" aria-label="Ajustar o valor do crédito">
-          <div class="range-ends"><span>R$ 50 mil</span><span id="cred-max">R$ 300 mil</span></div>
-          <p class="tiny" id="credito-ajuda" style="margin-top:14px">O teto é 60% do valor de avaliação do imóvel.</p>
+          <input id="slider-cred" type="range" min="50000" max="1800000" step="10000" value="300000" aria-label="Ajustar o valor do crédito">
+          <div class="range-ends"><span>R$ 50 mil</span><span>R$ 1,8 milhão</span></div>
+          <div class="chips" role="group" aria-label="Valores mais comuns">
+            <button class="chip" type="button" data-v="200000">R$ 200 mil</button>
+            <button class="chip" type="button" data-v="300000">R$ 300 mil</button>
+            <button class="chip" type="button" data-v="500000">R$ 500 mil</button>
+            <button class="chip" type="button" data-v="800000">R$ 800 mil</button>
+          </div>
+          <p class="tiny" id="credito-ajuda" style="margin-top:14px">O crédito chega a 60% do valor de avaliação do imóvel. Acima de R$ 1,8 milhão, fale direto com um consultor.</p>
         </div>
 
         <div class="field">
@@ -1130,13 +1119,12 @@ fieldset{border:0;padding:0;margin:0;min-width:0}
         <p class="big" id="res" aria-hidden="true">R$ 0</p>
         <p class="vh" id="res-sr" aria-live="polite" aria-atomic="true"></p>
         <p class="upto" id="res-upto">as seguintes caem um pouco a cada mês</p>
-        <p class="warn" id="res-warn" hidden>O saldo devedor informado supera o limite de 60% do valor do imóvel. Fale com um consultor para avaliar o seu caso.</p>
+        <p class="warn" id="res-warn" hidden>O saldo devedor informado é maior do que o crédito que você pediu. Aumente o valor ou fale com um consultor.</p>
         <p class="warn" id="res-uf" hidden>A cobertura direta hoje é em MG, PR, SC, SP, RS, DF, ES, GO e RJ. No seu estado, a disponibilidade é verificada caso a caso: fale com um consultor.</p>
 
         <ul class="breakdown">
           <li><span>Você recebe</span><span id="b-liq">R$ 300.000</span></li>
           <li><span>Prazo</span><span id="b-prazo">240 meses</span></li>
-          <li><span>Juros</span><span id="b-juros">1,49% ao mês</span></li>
           <li><span>Última parcela</span><span id="b-pn">R$ 0</span></li>
           <li class="neg" id="b-row-debt" hidden><span>Saldo devedor a quitar</span><span id="b-debt">R$ 0</span></li>
           <li><span>Onde fica o imóvel</span><span id="b-loc">SC</span></li>
@@ -1152,7 +1140,6 @@ fieldset{border:0;padding:0;margin:0;min-width:0}
             <li><span>Custas cartorárias estimadas</span><span id="c-cust">R$ 2.300</span></li>
             <li><span><b>Total financiado</b></span><span id="c-total"><b>R$ 0</b></span></li>
             <li><span>Total pago no fim do prazo</span><span id="c-pago">R$ 0</span></li>
-            <li><span>CET estimado</span><span id="c-cet">0% ao ano</span></li>
           </ul>
           <p class="tiny" style="margin-top:12px">Os seguros obrigatórios (MIP e DFI) e a taxa administrativa mensal de R$ 25 já estão dentro da parcela. O MIP varia com a idade e com o saldo devedor, então o valor final sai na proposta.</p>
         </details>
@@ -1750,8 +1737,6 @@ fieldset{border:0;padding:0;margin:0;min-width:0}
      A matematica e a mesma da planilha Simulador_PRICE.xlsx do cliente, conferida
      numero a numero: IOF, tarifa de cadastro, TAG e custas entram no valor financiado,
      a parcela base sai da PRICE e os seguros vao por cima. */
-  var MIN=100000,MAX=3000000,PCT=.6;
-
   var TAXA_AM = 0.0149,    // juros ao mes
       IOF_PCT = 0.0338,    // IOF sobre o credito
       TAC_PCT = 0.075,     // tarifa de cadastro sobre o credito
@@ -1760,7 +1745,8 @@ fieldset{border:0;padding:0;margin:0;min-width:0}
       MIP_AM  = 0.00037,   // seguro de vida, sobre o saldo devedor
       DFI_AM  = 0.000095,  // seguro do imovel, sobre o valor de avaliacao
       ADM_MES = 25,        // taxa administrativa mensal
-      PRAZO_MIN = 36, PRAZO_MAX = 240, CRED_MIN = 50000;
+      PRAZO_MIN = 36, PRAZO_MAX = 240,
+      CRED_MIN = 50000, CRED_MAX = 1800000, LTV = 0.6;
 
   var fmt=new Intl.NumberFormat("pt-BR",{minimumFractionDigits:0,maximumFractionDigits:0});
   var fmt2=new Intl.NumberFormat("pt-BR",{minimumFractionDigits:2,maximumFractionDigits:2});
@@ -1768,8 +1754,13 @@ fieldset{border:0;padding:0;margin:0;min-width:0}
   function brl2(n){return "R$ "+fmt2.format(n);}
   function digits(s){return (s||"").replace(/\D+/g,"");}
 
-  /* Tabela PRICE com os seguros por cima, igual a aba de amortizacao da planilha. */
-  function simular(imovel,credito,n){
+  /* Tabela PRICE com os seguros por cima, igual a aba de amortizacao da planilha.
+     O DFI incide sobre o valor de avaliacao do imovel, que o simulador nao pergunta
+     mais. Presume o menor imovel compativel com o credito pedido, ou seja o teto de
+     60% cheio. Mexe menos de R$ 20 na parcela, e o rodape avisa que o seguro final
+     sai na proposta. */
+  function simular(credito,n){
+    var imovel=credito/LTV;
     var iof=credito*IOF_PCT, tac=credito*TAC_PCT;
     var total=credito+iof+TAG+tac+CUSTAS;
     var base=total*TAXA_AM/(1-Math.pow(1+TAXA_AM,-n));
@@ -1780,26 +1771,12 @@ fieldset{border:0;padding:0;margin:0;min-width:0}
       pagas.push(pf); soma+=pf;
       saldo=Math.max(saldo-(base-saldo*TAXA_AM),0);
     }
-    /* CET = taxa que iguala o que entra na mao ao que sai em parcela.
-       Bissecao, porque a funcao e monotona. Nao e a formula da planilha,
-       que superestima o CET em mais de quatro vezes. */
-    var lo=1e-7,hi=1,mid,v,f,q,j;
-    for(var k=0;k<90;k++){
-      mid=(lo+hi)/2; v=credito; f=1; q=1/(1+mid);
-      for(j=0;j<n;j++){ f*=q; v-=pagas[j]*f; }
-      if(v>0) hi=mid; else lo=mid;
-    }
-    var cetAm=(lo+hi)/2;
     return {iof:iof,tac:tac,total:total,base:base,
-            p1:pagas[0],pn:pagas[n-1],pago:soma,
-            cetAa:Math.pow(1+cetAm,12)-1};
+            p1:pagas[0],pn:pagas[n-1],pago:soma};
   }
 
-  var elVal=document.getElementById("valor"),
-      elSli=document.getElementById("slider"),
-      elCred=document.getElementById("credito"),
+  var elCred=document.getElementById("credito"),
       elSliCred=document.getElementById("slider-cred"),
-      elCredMax=document.getElementById("cred-max"),
       elPrazo=document.getElementById("prazo"),
       elSliPrazo=document.getElementById("slider-prazo"),
       elUf=document.getElementById("uf"),
@@ -1818,7 +1795,6 @@ fieldset{border:0;padding:0;margin:0;min-width:0}
       cTac=document.getElementById("c-tac"),
       cTotal=document.getElementById("c-total"),
       cPago=document.getElementById("c-pago"),
-      cCet=document.getElementById("c-cet"),
       elUpto=document.getElementById("res-upto"),
       elWarn=document.getElementById("res-warn"),
       elSr=document.getElementById("res-sr"),
@@ -1827,25 +1803,22 @@ fieldset{border:0;padding:0;margin:0;min-width:0}
       chipsP=document.querySelectorAll(".chip[data-p]"),
       radios=document.querySelectorAll('input[name="quitado"]');
 
-  var valor=500000,credito=300000,prazo=240,saldo=0,quitado=true,
+  var credito=300000,prazo=240,saldo=0,quitado=true,
       anim=null,guard=null,shown=0,sayT=null;
 
   function say(p1,estourou){
     if(sayT)clearTimeout(sayT);
     sayT=setTimeout(function(){
       elSr.textContent=estourou
-        ? "O saldo devedor informado supera o limite de 60% do valor do imóvel. Fale com um consultor."
+        ? "O saldo devedor informado é maior do que o crédito que você pediu. Fale com um consultor."
         : "Primeira parcela de "+brl(p1)+" em "+prazo+" meses.";
     },700);
   }
 
-  function clamp(n){return Math.min(MAX,Math.max(MIN,n));}
-  function tetoCredito(){return Math.round(valor*PCT);}
+  function clampCred(n){return Math.min(CRED_MAX,Math.max(CRED_MIN,n));}
 
   function paintSlider(){
-    elSli.style.setProperty("--pct",(((valor-MIN)/(MAX-MIN))*100).toFixed(2)+"%");
-    var tc=tetoCredito(), lo=Math.min(CRED_MIN,tc);
-    elSliCred.style.setProperty("--pct",(tc>lo?((credito-lo)/(tc-lo))*100:100).toFixed(2)+"%");
+    elSliCred.style.setProperty("--pct",(((credito-CRED_MIN)/(CRED_MAX-CRED_MIN))*100).toFixed(2)+"%");
     elSliPrazo.style.setProperty("--pct",(((prazo-PRAZO_MIN)/(PRAZO_MAX-PRAZO_MIN))*100).toFixed(2)+"%");
   }
 
@@ -1872,7 +1845,6 @@ fieldset{border:0;padding:0;margin:0;min-width:0}
     var linhas=[
       "Olá! Fiz uma simulação no site da SF8.",
       "",
-      "Valor de avaliação do imóvel: "+brl(valor),
       "Localização do imóvel: "+(local()||"não informado"),
       "Imóvel quitado: "+(quitado?"sim":"não, saldo devedor de "+brl(saldo)),
       "",
@@ -1883,17 +1855,16 @@ fieldset{border:0;padding:0;margin:0;min-width:0}
       "Total financiado: "+brl2(r.total),
       "Valor que eu recebo: "+brl(liquido)
     ];
-    if(estourou) linhas.push("", "Atenção: o saldo devedor informado supera o limite de 60%.");
+    if(estourou) linhas.push("", "Atenção: o saldo devedor é maior do que o crédito que eu pedi.");
     if(foraCobertura()) linhas.push("Estado fora da cobertura padrão: verificar disponibilidade na região.");
     linhas.push("","Quero falar com um consultor sobre as condições.");
     return "https://wa.me/5547999684147?text="+encodeURIComponent(linhas.join("\n"));
   }
 
   function render(){
-    var teto=tetoCredito();
     var liquido=Math.max(0,credito-(quitado?0:saldo));
-    var estourou=(!quitado&&saldo>=teto);
-    var r=simular(valor,credito,prazo);
+    var estourou=(!quitado&&saldo>=credito);
+    var r=simular(credito,prazo);
 
     animateTo(r.p1);
     say(r.p1,estourou);
@@ -1910,36 +1881,17 @@ fieldset{border:0;padding:0;margin:0;min-width:0}
     cTac.textContent=brl2(r.tac);
     cTotal.innerHTML="<b>"+brl2(r.total)+"</b>";
     cPago.textContent=brl2(r.pago);
-    cCet.textContent=fmt2.format(r.cetAa*100).replace(".",",")+"% ao ano";
 
     elWarn.hidden=!estourou;
     elUpto.hidden=estourou;
     document.getElementById("res-uf").hidden=!foraCobertura();
     go.setAttribute("href",waLink(r,liquido,estourou));
-    chipsV.forEach(function(c){c.setAttribute("aria-pressed",String(Number(c.dataset.v)===valor));});
+    chipsV.forEach(function(c){c.setAttribute("aria-pressed",String(Number(c.dataset.v)===credito));});
     chipsP.forEach(function(c){c.setAttribute("aria-pressed",String(Number(c.dataset.p)===prazo));});
   }
 
-  /* O teto do credito acompanha o valor do imovel, entao o slider e remontado junto. */
-  function syncCredito(){
-    var teto=tetoCredito(), lo=Math.min(CRED_MIN,teto);
-    elSliCred.min=lo; elSliCred.max=teto;
-    elCredMax.textContent=brl(teto);
-    if(credito>teto) credito=teto;
-    if(credito<lo) credito=lo;
-    elSliCred.value=credito;
-    elCred.value=fmt.format(credito);
-  }
-
-  function setValor(n,fromInput){
-    valor=clamp(n);
-    elSli.value=valor;
-    if(!fromInput)elVal.value=fmt.format(valor);
-    syncCredito();paintSlider();render();
-  }
   function setCredito(n,fromInput){
-    var teto=tetoCredito(), lo=Math.min(CRED_MIN,teto);
-    credito=Math.min(teto,Math.max(lo,n));
+    credito=clampCred(n);
     elSliCred.value=credito;
     if(!fromInput)elCred.value=fmt.format(credito);
     paintSlider();render();
@@ -1951,20 +1903,11 @@ fieldset{border:0;padding:0;margin:0;min-width:0}
     paintSlider();render();
   }
 
-  elSli.addEventListener("input",function(){setValor(Number(elSli.value));});
-  elVal.addEventListener("input",function(){
-    var d=digits(elVal.value),n=d?parseInt(d,10):0;
-    if(n>MAX){n=MAX;elVal.value=fmt.format(MAX);}else{elVal.value=d?fmt.format(n):"";}
-    if(n>=MIN)setValor(n,true);
-  });
-  elVal.addEventListener("blur",function(){setValor(parseInt(digits(elVal.value)||"0",10)||MIN);});
-  elVal.addEventListener("focus",function(){elVal.select();});
-
   elSliCred.addEventListener("input",function(){setCredito(Number(elSliCred.value));});
   elCred.addEventListener("input",function(){
     var d=digits(elCred.value),n=d?parseInt(d,10):0;
-    elCred.value=d?fmt.format(n):"";
-    if(n>0)setCredito(n,true);
+    if(n>CRED_MAX){n=CRED_MAX;elCred.value=fmt.format(CRED_MAX);}else{elCred.value=d?fmt.format(n):"";}
+    if(n>=CRED_MIN)setCredito(n,true);
   });
   elCred.addEventListener("blur",function(){setCredito(parseInt(digits(elCred.value)||"0",10)||CRED_MIN);});
   elCred.addEventListener("focus",function(){elCred.select();});
@@ -1980,7 +1923,7 @@ fieldset{border:0;padding:0;margin:0;min-width:0}
 
   chipsV.forEach(function(c){
     c.setAttribute("aria-pressed","false");
-    c.addEventListener("click",function(){setValor(Number(c.dataset.v));});
+    c.addEventListener("click",function(){setCredito(Number(c.dataset.v));});
   });
   chipsP.forEach(function(c){
     c.setAttribute("aria-pressed","false");
@@ -2009,7 +1952,7 @@ fieldset{border:0;padding:0;margin:0;min-width:0}
   elCid.addEventListener("input",render);
   document.getElementById("sim").addEventListener("submit",function(e){e.preventDefault();});
 
-  setValor(500000);
+  setCredito(300000);
 })();
 </script>
 </body>
